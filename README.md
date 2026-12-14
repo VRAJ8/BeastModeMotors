@@ -6,6 +6,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/VRAJ8/BeastModeMotors/actions/workflows/tests.yml"><img alt="CI" src="https://github.com/VRAJ8/BeastModeMotors/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://beast-mode-motors.onrender.com"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-onrender-46E3B7?logo=render&logoColor=white"></a>
   <img alt="Laravel 12" src="https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white">
   <img alt="Livewire 4" src="https://img.shields.io/badge/Livewire-4-FB70A9?logo=livewire&logoColor=white">
   <img alt="Filament 5" src="https://img.shields.io/badge/Filament-5-FDAE4B">
@@ -106,7 +108,9 @@ Deleting an account never deletes other people's history. A car whose passport h
 
 ## Try the demo
 
-Run it locally (below) or deploy it. Every account's password is `password`:
+**Live demo: [beast-mode-motors.onrender.com](https://beast-mode-motors.onrender.com)** (free tier: the first visit can take
+about a minute while the server wakes up, and the demo data resets on restart). Or run it locally (below).
+Every account's password is `password`:
 
 | Account | What you'll see |
 | --- | --- |
@@ -228,4 +232,4 @@ See **[docs/PLAN.md](docs/PLAN.md)** for the product thinking, the data model an
 
 ## License
 
-MIT
+[MIT](LICENSE)
