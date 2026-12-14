@@ -16,7 +16,9 @@ RUN npm run build
 ############################################
 # 2. PHP dependencies
 ############################################
-FROM serversideup/php:8.3-cli AS vendor
+# Base images are pinned by digest so builds are reproducible: a newer 8.3-fpm-nginx image fails the s6
+# worker/scheduler registration step below. Bump both digests together and check that the image still builds.
+FROM serversideup/php:8.3-cli@sha256:d1b89c08bc7f112f5f9e16d8c6eb70a56617a169de471cf1d968826bfa461626 AS vendor
 USER root
 RUN install-php-extensions intl
 WORKDIR /var/www/html
@@ -26,7 +28,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 ############################################
 # 3. Runtime: Nginx + PHP-FPM
 ############################################
-FROM serversideup/php:8.3-fpm-nginx AS runtime
+FROM serversideup/php:8.3-fpm-nginx@sha256:7b1a9921fad701fd5c407944425a46d4f55b2b8b1abd60b6063cc7414dd0b15e AS runtime
 
 USER root
 RUN install-php-extensions intl
